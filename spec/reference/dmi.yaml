@@ -834,7 +834,7 @@ paths:
       description: |
         Cancel the order with the matching order ID.
 
-        Some providers cannot cancel an order. Then the order is left as it was and the answer is `409`, with `CANCELLATION_NOT_SUPPORTED` in `errors`.
+        When the order's provider reports that it cannot cancel orders, the order is left as it was and the answer is `409`, with `CANCELLATION_NOT_SUPPORTED` in `errors`.
       parameters:
         - $ref: './parameters/orderId.yaml'
       responses:
@@ -932,7 +932,10 @@ paths:
     delete:
       summary: Cancel a specific test
       operationId: delete-orders-orderId-tests-testCode
-      description: Cancel the test with the matching test code from the order with the matching order ID.
+      description: |
+        Cancel the test with the matching test code from the order with the matching order ID.
+
+        When the order's provider reports that it cannot cancel individual tests, the order is left as it was and the answer is `409`, with `CANCELLATION_NOT_SUPPORTED` in `errors`.
       parameters:
         - $ref: './parameters/orderId.yaml'
         - $ref: './parameters/testCode.yaml'
