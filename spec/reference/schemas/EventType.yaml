@@ -68,6 +68,8 @@ PayloadReportCreated:
   title: report:created
   description: |
     The data sent in the `report:created` event.
+
+    `report` omits `presentedForm` attachments (such as report PDFs). Fetch attachments via `GET /reports/{reportId}/presentedForm` or `GET /reports/{reportId}/presentedForm/{attachmentId}`. Order requisition manifests (`report.order.manifest`) are unaffected.
   type: object
   properties:
     orderId:
@@ -84,6 +86,8 @@ PayloadReportUpdated:
   title: report:updated
   description: |
     The data sent in the `report:updated` event.
+
+    `report` omits `presentedForm` attachments (such as report PDFs). Fetch attachments via `GET /reports/{reportId}/presentedForm` or `GET /reports/{reportId}/presentedForm/{attachmentId}`.
   type: object
   properties:
     orderId:

@@ -59,9 +59,11 @@ properties:
   presentedForm:
     type: array
     description: |
-      Rich text representation of the entire result as issued by the diagnostic service. 
-      
+      Rich text representation of the entire result as issued by the diagnostic service.
+
       Multiple formats are allowed but they shall be semantically equivalent.
+
+      Omitted from `report:created` and `report:updated` event payloads; fetch report attachments via `GET /reports/{reportId}/presentedForm` or `GET /reports/{reportId}/presentedForm/{attachmentId}`.
     items:
       $ref: '../types/Attachment.yaml'
 required:

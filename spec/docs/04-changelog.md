@@ -5,6 +5,7 @@
 - Added `400`, `502` and `504` responses to the List provider devices endpoint (`GET /providers/{providerId}/devices`), and corrected its `404`: the integration was not found, or is not the provider's.
 - Added the Start and Stop a diagnostic provider integration endpoints (`POST /integrations/{integrationId}/start` and `/stop`), so an organization can start an integration it created, and stop it, with its API key.
 - Added a `409` response to the Cancel an order endpoint (`DELETE /orders/{orderId}`), and replaced the one on the Cancel a specific test endpoint (`DELETE /orders/{orderId}/tests/{testCode}`): the order's provider reports that it does not support the cancel, and `errors` holds `CANCELLATION_NOT_SUPPORTED`. Such a refusal used to be answered `400`. The test endpoint's `409` was documented as "Test code not in order", which the API does not answer.
+- Documented that `report:created` and `report:updated` event payloads omit `report.presentedForm` attachments (fetch them via `GET /reports/{reportId}/presentedForm` or `GET /reports/{reportId}/presentedForm/{attachmentId}`); order requisition manifests are unaffected.
 
 ### 1.0.10
 - Added [Get a provider service by code](https://nominal.stoplight.io/docs/dmi/api/operations/get-a-provider-service) endpoint to find a specific provider service by code. 
