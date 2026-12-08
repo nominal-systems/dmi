@@ -29,6 +29,34 @@ properties:
     description: The integration that generated the event
     example: 175509ad-3b4a-4668-a7b8-3754c5437e03
     readOnly: true
+  namespace:
+    type: string
+    description: The group of resources the event's type belongs to.
+    readOnly: true
+    enum:
+      - orders
+      - reports
+    example: reports
+  providerId:
+    type: string
+    description: The provider the event's order or report belongs to.
+    readOnly: true
+    example: demo
+  practiceId:
+    type: string
+    format: uuid
+    description: The practice the event's order or report belongs to.
+    readOnly: true
+    example: 94f9bdb8-c6f2-4970-8b56-0a2de1fe62e1
+  accessionId:
+    type: string
+    description: |
+      The accession identifier the provider assigned to the order, when the event
+      has one.
+
+      Omitted when the order has no accession identifier yet.
+    readOnly: true
+    example: 8279820
   data:
     description: The data associated with the event.
     oneOf:
@@ -37,6 +65,34 @@ properties:
       - $ref: './EventType.yaml#/PayloadOrderResults'
       - $ref: './EventType.yaml#/PayloadReportCreated'
       - $ref: './EventType.yaml#/PayloadReportUpdated'
+  context:
+    type: object
+    description: |
+      Why the event was sent, when that is not simply the workflow that produced it.
+      An event from an ordinary workflow has no `context`.
+
+      `context.republish` appears only on a `report:updated` event that an admin
+      republished to the PIMS. A republished event is built from the report's current
+      state, not from the stored event, and it carries the id of the event it stands
+      in for, so a consumer can tell it apart from a report that changed on its own.
+    readOnly: true
+    properties:
+      republish:
+        type: object
+        description: Present only on republished `report:updated` events.
+        properties:
+          sourceEventId:
+            type: string
+            nullable: true
+            description: |
+              The `id` of the event the republish replaces, when the admin named one.
+              `null` when the admin republished the report without naming an event.
+            example: 6c25928f-daa7-4dbb-94de-8ad72f0b107f
+          requestedAt:
+            type: string
+            format: date-time
+            description: When the republish was requested.
+            example: 2026-10-22T10:26:14.000Z
 required:
   - id
   - seq
