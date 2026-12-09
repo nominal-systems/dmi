@@ -8,6 +8,6 @@ content:
       $ref: '../types/Error.yaml'
     example:
       statusCode: 409
-      error: Conflict
-      message:
+      message: Conflict
+      errors:
         - 'Email already taken'
