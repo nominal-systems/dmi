@@ -8,6 +8,6 @@ content:
       $ref: '../types/Error.yaml'
     example:
       statusCode: 403
-      error: Forbidden
-      message:
+      message: Forbidden
+      errors:
         - 'User ''read-only'' not authorized to create orders'

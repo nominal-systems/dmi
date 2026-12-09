@@ -8,6 +8,6 @@ content:
       $ref: '../types/Error.yaml'
     example:
       statusCode: 401
-      error: Unauthorized
-      message:
+      message: Unauthorized
+      errors:
         - 'Missing ''Authorization'' header'
