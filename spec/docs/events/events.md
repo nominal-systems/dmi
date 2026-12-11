@@ -28,7 +28,7 @@ To tell one apart from a report that changed on its own, read `context.republish
 {
   "context": {
     "republish": {
-      "sourceEventId": "6c25928f-daa7-4dbb-94de-8ad72f0b107f",
+      "sourceEventId": "66f1a0c2b3d4e5f60718293a",
       "requestedAt": "2020-01-01T00:00:00.000Z"
     }
   }
@@ -36,7 +36,8 @@ To tell one apart from a report that changed on its own, read `context.republish
 ```
 
 `sourceEventId` is the `id` of the event the republish stands in for, or `null` when the
-admin did not name one. `requestedAt` is when the republish was requested. A `report:updated`
+admin did not name one. It is a MongoDB ObjectId, so it is a 24-character lowercase hex
+string rather than a uuid. `requestedAt` is when the republish was requested. A `report:updated`
 that your own order produced has no `context`, so a consumer that treats both the same way
 keeps working unchanged.
 

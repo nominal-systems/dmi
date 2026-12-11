@@ -51,10 +51,11 @@ properties:
   accessionId:
     type: string
     description: |
-      The accession identifier the provider assigned to the order, when the event
-      has one.
+      The order's requisition id, as the PIMS assigned it, when the event has one.
+      It is not a provider value: the provider's own accession number is carried in
+      `data`, if the payload has one.
 
-      Omitted when the order has no accession identifier yet.
+      Omitted when the order has no requisition id.
     readOnly: true
     example: 8279820
   data:
@@ -87,7 +88,10 @@ properties:
             description: |
               The `id` of the event the republish replaces, when the admin named one.
               `null` when the admin republished the report without naming an event.
-            example: 6c25928f-daa7-4dbb-94de-8ad72f0b107f
+
+              The value is a MongoDB ObjectId: a 24-character lowercase hex string.
+            pattern: '^[0-9a-f]{24}$'
+            example: 66f1a0c2b3d4e5f60718293a
           requestedAt:
             type: string
             format: date-time
