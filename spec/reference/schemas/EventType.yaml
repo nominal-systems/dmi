@@ -68,14 +68,19 @@ PayloadReportCreated:
   title: report:created
   description: |
     The data sent in the `report:created` event.
+
+    `report` carries the report's order under `report.order` and omits `presentedForm` attachments (such as report PDFs). Fetch report attachments via `GET /reports/{reportId}/presentedForm`. Order requisition manifests (`report.order.manifest`) still arrive inline.
   type: object
   properties:
     orderId:
       type: string
       description: The order ID associated with the report.
       example: 6c25928f-daa7-4dbb-94de-8ad72f0b107f
-    order:
-      $ref: './Order.yaml'
+    reportId:
+      type: string
+      format: uuid
+      description: The ID of the report.
+      example: 3025460e-7606-4643-a1ff-47c732e8ab20
     report:
       $ref: './Report.yaml'
     practice:
@@ -84,14 +89,19 @@ PayloadReportUpdated:
   title: report:updated
   description: |
     The data sent in the `report:updated` event.
+
+    `report` carries the report's order under `report.order` and omits `presentedForm` attachments (such as report PDFs). Fetch report attachments via `GET /reports/{reportId}/presentedForm`.
   type: object
   properties:
     orderId:
       type: string
       description: The order ID associated with the report.
       example: 6c25928f-daa7-4dbb-94de-8ad72f0b107f
-    order:
-      $ref: './Order.yaml'
+    reportId:
+      type: string
+      format: uuid
+      description: The ID of the report.
+      example: 3025460e-7606-4643-a1ff-47c732e8ab20
     report:
       $ref: './Report.yaml'
     practice:
