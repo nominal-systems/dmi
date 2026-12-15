@@ -8,7 +8,7 @@ content:
       $ref: '../types/Error.yaml'
     example:
       statusCode: 400
-      error: BadRequest
-      message:
-        - 'Missing required field: name'
-        - 'Missing required field: email'
+      message: Bad Request Exception
+      errors:
+        - name should not be empty
+        - email must be an email

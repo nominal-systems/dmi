@@ -8,6 +8,6 @@ content:
       $ref: '../types/Error.yaml'
     example:
       statusCode: 409
-      error: Conflict
-      message:
-        - 'Email already taken'
+      message: You already have an organization
+      errors:
+        - You already have an organization
