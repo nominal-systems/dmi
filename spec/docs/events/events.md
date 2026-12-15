@@ -30,7 +30,7 @@ An admin can republish a report, for example after your application failed to pr
 }
 ```
 
-`sourceEventId` is the `id` of the event it replaces, or `null` when the admin did not name one. Other events have no `context`, so an application that ignores unknown fields handles a republished event like any other `report:updated`.
+`sourceEventId` is the `_id` of the event it replaces, or `null` when the admin did not name one. Other events have no `context`, so an application that ignores unknown fields handles a republished event like any other `report:updated`.
 
 ## Event Subscriptions
 DMI API uses event subscriptions to notify your application when an event happens in the broker. Create an event subscription to get notified about asynchronous events like when an order is created or updated, results are added to an order, etc.

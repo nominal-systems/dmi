@@ -3,7 +3,7 @@ description: |
   Events related to orders and results
 type: object
 properties:
-  id:
+  _id:
     type: string
     description: The unique identifier of the event, a 24-character hex string (MongoDB ObjectId).
     readOnly: true
@@ -49,13 +49,14 @@ properties:
     example: 94f9bdb8-c6f2-4970-8b56-0a2de1fe62e1
   accessionId:
     type: string
+    nullable: true
     description: |
       The `requisitionId` of the event's order at the time of the event.
 
-      The PIMS sets it when it creates the order. When the PIMS does not, the provider
-      integration may assign one once the order is placed (for example, Wisdom Panel
-      uses the kit code), so events sent before that, such as `order:created`, may not
-      have it. Omitted when the order has no requisition id.
+      It can change after `order:created`: the provider integration may assign one when the
+      order is placed, or replace the one the PIMS sent (Wisdom Panel uses the kit code). Use
+      `data.orderId` to match the events of one order. `null` when the order has no
+      requisition id.
     readOnly: true
     example: ABC-87436384
   data:
@@ -83,7 +84,7 @@ properties:
             type: string
             nullable: true
             description: |
-              The `id` of the event this one was republished in place of, or `null` when the
+              The `_id` of the event this one was republished in place of, or `null` when the
               admin did not name one.
             example: 6757f1c2a8e4b90012c3d4e5
           requestedAt:
@@ -92,7 +93,7 @@ properties:
             description: When the republish was requested.
             example: 2020-01-01T00:00:00.000Z
 required:
-  - id
+  - _id
   - seq
-  - time
+  - createdAt
   - type
