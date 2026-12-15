@@ -1,48 +1,37 @@
 title: Error
 type: object
-description: | 
+description: |
   This type is for representing errors and providing additional diagnostic messages.
 properties:
   statusCode:
     type: integer
     description: The status code of the error.
-    example: 400
+    example: 404
   message:
     type: string
     description: General message describing the error.
-    example: Bad Request
-  error:
+    example: The integration was not found
+  errors:
     type: array
     description: |
-      A list of specific error messages that occurred during the request.
+      The specific error messages: one per failed validation rule for a `400`, the provider's
+      errors when the provider rejected the request, empty for an unexpected `500`, and
+      otherwise usually the `message` again.
     items:
       type: string
     example:
-      - 'Missing required field: name'
-      - 'Missing required field: email'
+      - The integration was not found
   path:
     type: string
     description: |
       The path of the request that caused the error.
-    example: /users
+    example: /integrations/175509ad-3b4a-4668-a7b8-3754c5437e03
   timestamp:
     type: string
     format: date-time
     description: |
       The timestamp of the error.
     example: 2019-01-01T00:00:00.000Z
-  requestPayload:
-    type: object
-    description: |
-      The request payload sent to the provider that caused the error.
-    example:
-      corporateRequisitionId: VOY-001
-      veterinarian: Dr. John Doe
-      tests:
-        type: array
-        items:
-          type: string
-          example: "HEM"
 required:
   - statusCode
   - message
