@@ -3,12 +3,11 @@ description: |
   Events related to orders and results
 type: object
 properties:
-  id:
+  _id:
     type: string
-    format: uuid
-    description: The unique identifier of the event.
+    description: The unique identifier of the event, a 24-character hex string (MongoDB ObjectId).
     readOnly: true
-    example: 6c25928f-daa7-4dbb-94de-8ad72f0b107f
+    example: 6757f1c2a8e4b90012c3d4e5
   seq:
     type: integer
     description: Incremental sequence number of the event.
@@ -29,6 +28,37 @@ properties:
     description: The integration that generated the event
     example: 175509ad-3b4a-4668-a7b8-3754c5437e03
     readOnly: true
+  namespace:
+    type: string
+    description: The resource the event is about.
+    enum:
+      - orders
+      - reports
+    readOnly: true
+    example: orders
+  providerId:
+    type: string
+    description: The provider of the integration that generated the event.
+    readOnly: true
+    example: idexx
+  practiceId:
+    type: string
+    format: uuid
+    description: The practice of the integration that generated the event.
+    readOnly: true
+    example: 94f9bdb8-c6f2-4970-8b56-0a2de1fe62e1
+  accessionId:
+    type: string
+    nullable: true
+    description: |
+      The `requisitionId` of the event's order at the time of the event.
+
+      It can change after `order:created`: the provider integration may assign one when the
+      order is placed, or replace the one the PIMS sent (Wisdom Panel uses the kit code). Use
+      `data.orderId` to match the events of one order. `null` when the order has no
+      requisition id.
+    readOnly: true
+    example: ABC-87436384
   data:
     description: The data associated with the event.
     oneOf:
@@ -37,8 +67,33 @@ properties:
       - $ref: './EventType.yaml#/PayloadOrderResults'
       - $ref: './EventType.yaml#/PayloadReportCreated'
       - $ref: './EventType.yaml#/PayloadReportUpdated'
+  context:
+    type: object
+    description: |
+      Why the event was sent, when it was not produced by the normal order and report flow.
+      Absent on all other events.
+    readOnly: true
+    properties:
+      republish:
+        type: object
+        description: |
+          Present only on a `report:updated` event that an admin republished. Its `data` is
+          the report's current state, and its `createdAt` is the time of the republish.
+        properties:
+          sourceEventId:
+            type: string
+            nullable: true
+            description: |
+              The `_id` of the event this one was republished in place of, or `null` when the
+              admin did not name one.
+            example: 6757f1c2a8e4b90012c3d4e5
+          requestedAt:
+            type: string
+            format: date-time
+            description: When the republish was requested.
+            example: 2020-01-01T00:00:00.000Z
 required:
-  - id
+  - _id
   - seq
-  - time
+  - createdAt
   - type

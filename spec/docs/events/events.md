@@ -15,6 +15,23 @@ The payload of an event, i.e. the object sent in the `data` property of an [Even
 | [report:created](types/report-created.md) | A report is created                                 |
 | [report:updated](types/report-updated.md) | A report is updated                                 |
 
+### Republished reports
+An admin can republish a report, for example after your application failed to process it. DMI then sends a new `report:updated` event built from the report's current state, with a `context.republish` object that the normal flow never sets:
+
+```json
+{
+  "type": "report:updated",
+  "context": {
+    "republish": {
+      "sourceEventId": "6757f1c2a8e4b90012c3d4e5",
+      "requestedAt": "2020-01-01T00:00:00.000Z"
+    }
+  }
+}
+```
+
+`sourceEventId` is the `_id` of the event it replaces, or `null` when the admin did not name one. Other events have no `context`, so an application that ignores unknown fields handles a republished event like any other `report:updated`.
+
 ## Event Subscriptions
 DMI API uses event subscriptions to notify your application when an event happens in the broker. Create an event subscription to get notified about asynchronous events like when an order is created or updated, results are added to an order, etc.
 
